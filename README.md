@@ -17,7 +17,7 @@
 - 🎨 **Tokyo Night Storm Theme:** ธีมสีคุมโทนทั่วทั้ง Windows Terminal, Prompt, และ Syntax Highlighting
 - 🚀 **Smart Prompt Cache (<100ms):** ใช้ระบบแคชสำหรับ Oh My Posh ทำให้เปิด Terminal ขึ้นมาได้ทันที ไม่หน่วง
 - 💡 **PSReadLine Predictive IntelliSense:** แนะนำคำสั่งอัตโนมัติจาก History พร้อมแสดง Syntax Highlight สี Tokyo Night
-- 📁 **Enhanced Directory Listing:** แสดงผลคำสั่ง `dir` / `ls` แบบดั้งเดิม 4 คอลัมน์ แต่เพิ่มสีสิทธิ์ไฟล์ `Mode` และไอคอนโฟลเดอร์/ไฟล์สวยงาม
+- 📁 **Enhanced Directory Listing (`eza`):** แสดงไอคอน สีสัน และเรียงโฟลเดอร์ขึ้นก่อนสไตล์ WSL (`ls` แบบย่อ, `dir` แบบละเอียด, `ll` รวมไฟล์ซ่อน, และ `gci` สำหรับ `Get-ChildItem`)
 - 🐧 **WSL Bridge Shortcut:** รองรับการพิมพ์ `wsl ~` เพื่อเปิดเข้าสู่ Linux Home Directory (`/home/username`) ได้ทันที ไม่ติดขัด Error
 - 🔄 **Safe Reset Support:** มีสคริปต์ `reset.bat` / `reset.ps1` สำหรับคืนค่าดั้งเดิมของ Windows ได้ 100%
 
@@ -31,7 +31,7 @@
 | **Oh My Posh** | `oh-my-posh` | Engine แสดงผล Terminal Prompt สไตล์ WSL พร้อมแสดง Git Branch, ตัวจับเวลา และสถานะ Admin |
 | **Fastfetch** | `fastfetch` | แสดงข้อมูลสเปกเครื่อง OS, Hardware, Memory และการ์ด Badge Box สีขาวเรียบหรู |
 | **Bat** | `bat`, `cat` | แสดงเนื้อหาไฟล์พร้อมหมายเลขบรรทัด และ Syntax Highlighting หลากภาษา |
-| **Terminal-Icons** | `dir`, `ls` | แสดงไอคอน Nerd Font ตามประเภทและนามสกุลไฟล์ |
+| **eza** | `ls`, `dir`, `ll` | แสดงรายการไฟล์พร้อมไอคอน Nerd Font สีสัน สถานะ Git และเรียงโฟลเดอร์ขึ้นก่อน (ใช้ `gci` สำหรับ PowerShell เดิม) |
 | **PSReadLine** | Prediction / Complete | แนะนำคำสั่งเก่าอัตโนมัติ (Inline Prediction) และกด Tab แสดงเมนูแบบตาราง |
 | **JetBrainsMono NF** | Font | Nerd Font คมชัดพร้อมสัญลักษณ์และไอคอนครบถ้วน |
 
