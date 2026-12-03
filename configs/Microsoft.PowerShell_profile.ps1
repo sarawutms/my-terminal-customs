@@ -45,30 +45,13 @@ if (Get-Module -Name PSReadLine -ListAvailable) {
     Set-PSReadLineKeyHandler -Key Tab -Function MenuComplete
 }
 
-# 4. Terminal-Icons & Colored Mode: ตาราง dir / ls ของ Windows แบบเดิม 100% + มีไอคอน + สิทธิ์ (Mode) มีสีสัน
-# โหลดเมื่อเรียกใช้ dir / ls ครั้งแรก (Lazy Loading เพื่อให้เปิด Terminal ทันที <120ms)
-Remove-Item -Force Alias:dir, Alias:ls -ErrorAction SilentlyContinue
-function dir {
-    if (-not (Get-Module -Name Terminal-Icons)) {
-        Import-Module Terminal-Icons -ErrorAction SilentlyContinue
-        $modeFormat = Join-Path $PSScriptRoot "ColoredMode.format.ps1xml"
-        if (-not (Test-Path -LiteralPath $modeFormat)) {
-            $modeFormat = "$HOME\Documents\WindowsPowerShell\ColoredMode.format.ps1xml"
-        }
-        if (-not (Test-Path -LiteralPath $modeFormat)) {
-            $modeFormat = "$HOME\Documents\PowerShell\ColoredMode.format.ps1xml"
-        }
-        if (Test-Path -LiteralPath $modeFormat) {
-            Update-FormatData -PrependPath $modeFormat
-        }
-    }
-    if ($MyInvocation.ExpectingInput) {
-        $input | Microsoft.PowerShell.Management\Get-ChildItem @args
-    } else {
-        Microsoft.PowerShell.Management\Get-ChildItem @args
-    }
+# 4. Eza: ใช้ eza แทน ls / dir (แสดงไอคอน สีสัน เรียงโฟลเดอร์ขึ้นก่อน เบาและเร็ว; ใช้ gci แทนได้ถ้าต้องการ Get-ChildItem)
+if (Get-Command eza -ErrorAction SilentlyContinue) {
+    Remove-Item -Force Alias:dir, Alias:ls -ErrorAction SilentlyContinue
+    function ls  { eza --icons --group-directories-first @args }
+    function dir { eza -l --icons --group-directories-first --git @args }
+    function ll  { eza -la --icons --group-directories-first --git @args }
 }
-Set-Alias -Name ls -Value dir -Option AllScope
 
 # 5. Bat: คำสั่ง cat แสดงสีโค้ดและเลขบรรทัด (ค้นหาแบบยืดหยุ่น ไม่ล็อกเวอร์ชัน รองรับทุกเครื่อง)
 $batExe = (Resolve-Path "$env:LOCALAPPDATA\Microsoft\WinGet\Packages\sharkdp.bat_*\bat-*\bat.exe" -ErrorAction SilentlyContinue).Path | Select-Object -First 1

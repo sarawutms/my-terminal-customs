@@ -43,6 +43,7 @@ Install-WingetPackage -PackageId "Microsoft.PowerShell" -Name "PowerShell 7"
 Install-WingetPackage -PackageId "JanDeDobbeleer.OhMyPosh" -Name "Oh My Posh"
 Install-WingetPackage -PackageId "Fastfetch-cli.Fastfetch" -Name "Fastfetch"
 Install-WingetPackage -PackageId "sharkdp.bat" -Name "Bat"
+Install-WingetPackage -PackageId "eza-community.eza" -Name "eza"
 
 # ----------------------------------------------------
 # 2. Install PowerShell Modules
@@ -67,7 +68,6 @@ function Install-PSModule {
     }
 }
 
-Install-PSModule -ModuleName "Terminal-Icons"
 Install-PSModule -ModuleName "PSReadLine"
 
 # ----------------------------------------------------
@@ -168,11 +168,12 @@ if (Test-Path $wtSettingsPath) {
             }
         }
 
-        # Set PowerShell 7 as default profile if available
+        # Set PowerShell 7 as default profile if available (and suppress profile load banner)
         $pwshProfile = $wtSettings.profiles.list | Where-Object { $_.source -eq 'Windows.Terminal.PowershellCore' } | Select-Object -First 1
         if ($pwshProfile -and $pwshProfile.guid) {
             $wtSettings.defaultProfile = $pwshProfile.guid
-            Write-Host "  [OK] Set PowerShell 7 as default terminal profile" -ForegroundColor Green
+            $pwshProfile | Add-Member -MemberType NoteProperty -Name "commandline" -Value "pwsh.exe -NoLogo" -Force
+            Write-Host "  [OK] Set PowerShell 7 (-NoLogo) as default terminal profile" -ForegroundColor Green
         }
 
         $wtSettings | ConvertTo-Json -Depth 32 | Set-Content $wtSettingsPath -Encoding UTF8
